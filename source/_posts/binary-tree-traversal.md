@@ -3,7 +3,7 @@ title: 二叉树的遍历
 categories: [技术相关]
 tags: [算法, 二叉树]
 date: 2024-03-15 21:25
-updated: 2025-11-11 18:25
+updated: 2026-09-16 17:04
 ---
 ## 前言
 
@@ -63,7 +63,7 @@ vector<Node*> preorder(Node* root) {
             stack.pop();
             // 从左到右，左节点在栈顶，先放入右节点
             if (node->right) stack.push(node->right);
-            if (node->left) stack.push(node->right);
+            if (node->left) stack.push(node->left);
             
             // 前序遍历，根节点在栈顶
             stack.push(node);
@@ -94,9 +94,9 @@ vector<Node*> inorder(Node* root) {
         if (node) {
             stack.pop();
             if (node->right) stack.push(node->right);
-            if (node->left) stack.push(node->left);
             stack.push(node);
             stack.push(nullptr);
+            if (node->left) stack.push(node->left);
         } else {
             stack.pop();
             node = stack.top();
