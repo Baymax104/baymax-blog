@@ -2,7 +2,11 @@
   "name": "baymax-blog",
   "version": "0.0.1",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "postinstall": "npm --prefix themes/stellar ci --omit=dev --no-audit --no-fund",
     "build": "hexo generate",
     "clean": "hexo clean",
     "deploy": "hexo deploy",
@@ -10,10 +14,10 @@
     "test": "hexo clean && hexo generate && hexo server"
   },
   "hexo": {
-    "version": "7.3.0"
+    "version": "8.1.2"
   },
   "dependencies": {
-    "hexo": "^7.3.0",
+    "hexo": "8.1.2",
     "hexo-deployer-git": "^4.0.0",
     "hexo-filter-mermaid-diagrams": "^1.0.5",
     "hexo-generator-archive": "^2.0.0",
@@ -29,7 +33,6 @@
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-robots": "^1.0.1",
     "hexo-server": "^3.0.0",
-    "hexo-theme-stellar": "^1.38.0",
     "probe-image-size": "^7.2.3"
   }
 }
