@@ -4,6 +4,7 @@ db.json
 *.log
 node_modules/
 public/
+/.playwright-cli/
 source/_data/caches/
 .deploy*/
 _multiconfig.yml
