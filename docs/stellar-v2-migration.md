@@ -3,7 +3,7 @@
 ## 版本与安装
 
 - 主题基底：官方最新稳定版 `2.0.0`，提交 `9d11978a24fe6610e3a7dbab741cf62634539d05`。
-- 站点：Hexo `8.1.2`，Node.js 至少 `22`；本机验证环境为 Node.js `24.16.0`。
+- 站点：Hexo `8.1.2`，Node.js 固定使用 `24.x`；本机验证环境为 Node.js `24.16.0`。
 - 主题继续由 `Baymax104/hexo-theme-stellar` 的 Git submodule 提供，根项目不再安装 npm 主题副本。
 - 博客与主题分别通过 `codex/stellar-v2-migration` 分支迁移，并合并到各自的本地 main；旧 fork 的提交历史保留。
 
@@ -16,7 +16,7 @@ pnpm build
 pnpm server
 ```
 
-根 postinstall 自动执行主题的 `npm ci --omit=dev`，按主题锁文件安装运行时依赖。Vercel 安装前同样需要完整检出子模块，运行环境需要 Node.js 22 以上。生产发布继续使用 Vercel，不使用 hexo deploy。
+根 postinstall 自动执行主题的 `npm ci --omit=dev`，按主题锁文件安装运行时依赖。Vercel 安装前同样需要完整检出子模块，运行环境固定为 Node.js 24.x。不要将 engines.node 改为无上限的 `>=22`：Vercel 会选择最新匹配主版本并覆盖项目设置，Node.js 26 会使相关文章插件的旧间接依赖在读取 SlowBuffer.prototype 时失败。生产发布继续使用 Vercel，不使用 hexo deploy。
 
 修改主题源码并执行工程检查：
 
