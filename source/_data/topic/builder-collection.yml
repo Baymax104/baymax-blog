@@ -1,16 +1,12 @@
 name: 构建工具合集
-title: 构建工具合集
+headline: 构建工具合集
 published: true
-sort: 400
 description: 各种构建工具的学习笔记合集
-order_by: -date
 icon: /assets/logo/builder-logo.svg
-
-search:
-  filter: /topic/builder-collection/
-  placeholder: 在专栏中搜索...
-
-tree:
-  - cmake
-  - gradle
-  - maven
+listing:
+  sort:
+    field: date
+    direction: desc
+leftbar:
+  brand:
+    search: true

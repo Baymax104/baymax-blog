@@ -5,7 +5,6 @@ tags: [Rust]
 date: 2025-10-04 00:57
 updated: 2025-10-04 21:35
 banner: /assets/banner/rust.png
-wiki: rust
 ---
 ## 闭包定义
 

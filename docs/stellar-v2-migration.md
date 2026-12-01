@@ -35,24 +35,31 @@ npm --prefix themes/stellar run integration:check
 
 ## 日常内容维护
 
-文章、Front Matter 和图片仍由用户手动维护，目录和链接不需要批量迁移。主题读取边界将本站实际使用的 `wiki`、`topic`、`banner`、`banner_info`、`menu_id` 和字符串侧栏等旧字段转换为 v2 模型，不回写源文件。新字段优先于旧字段。
+文章、Front Matter 和图片由用户手动维护。Wiki 页面位于 `source/wiki/<id>/`，Topic 文章位于 `source/_posts/topic/<id>/`，均使用 2.0 原生目录推导归属，无需 `wiki`、`topic` 头字段。主题仍只读转换本站使用的 `banner`、`banner_info`、`menu_id` 和字符串侧栏等旧表现字段，不回写源文件。
 
-项目仍在自身配置文件维护：
+Wiki 项目直接使用 2.0 字段，在 `source/_data/wiki/<id>.yml` 独立维护：
 
 ```yaml
 published: true
-sort: 400
-tree:
-  - first-page
-  - second-page
+listing:
+  order: 400
+route:
+  path: /wiki/example/
+navigation:
+  tree:
+    - first-page
+    - second-page
 ```
 
 - `published: true` 才在 Wiki 或 Topic 索引上架；省略或 false 不上架。
-- `sort` 越大越靠前。
-- Wiki tree 保留目录结构；Topic tree 保留专栏文章及博客聚合成员的选择规则。
+- Wiki 按 `listing.order` 降序上架；Topic 使用官方最新成员日期排序。不需要中央上架清单。
+- Wiki 与 Topic 项目直接读取原生字段，不再转换旧项目字段；`published` 是本站保留的独立上架扩展，不等同于会向成员级联的 `visibility.listed`。
+- Wiki 目录使用 `navigation.tree`；Topic 不维护 `tree` 或项目 `sort`，成员由文章目录决定，系列使用 `listing.sort: { field: date, direction: desc }`。
+- Wiki 首页、许可证和分享分别使用 `hero.enabled`、`footer.license`、`footer.share`；标签使用数组，搜索入口使用 `leftbar.brand.search`，项目搜索范围由集合身份确定。
 - 不上架不删除详情路由，也不自动禁止搜索。
 - Topic 在博客列表中显示专栏前缀，详情与 giscus 标题不加前缀。
-- 普通文章里原本不参与集合归属的旧 topic 标记继续不改变文章路由。
+- Topic 使用全站 `permalink: posts/:title/` 规则，当前产生 `/posts/topic/<id>/<文章名>/`。旧 `/topic/<id>/<文章名>/` 链接不再生成，也不提供重定向。
+- Topic 与普通文章共享 Hexo 原生首页、归档、分类、标签和 RSS 收录，不再生成虚拟文章或使用旧页面聚合包装。
 
 诊断与构建：
 

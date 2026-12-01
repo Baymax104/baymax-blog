@@ -1,0 +1,12 @@
+name: 机器学习
+headline: 机器学习
+published: true
+description: 机器学习是人工智能的一个分支，它使计算机系统能够利用数据和算法自动学习和改进其性能。
+icon: /assets/logo/machine-learning.jpg
+listing:
+  sort:
+    field: date
+    direction: desc
+leftbar:
+  brand:
+    search: true

@@ -5,7 +5,6 @@ tags: [Jekyll, CLI, Typer]
 date: 2025-07-21 19:31
 updated: 2025-07-21 19:34
 repo: baymax104/jekyll-cli
-wiki: jekyll-cli
 ---
 `jekyll-cli` 的 item 模式使用一个目录来管理文章，这个目录作为一个 item，目录结构如下
 

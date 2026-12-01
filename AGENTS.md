@@ -21,10 +21,10 @@
 ## 内容与信息架构
 
 - 站点主配置在根目录 `_config.yml`，当前启用主题为 `stellar`，部署备注明确写着 **已使用 Vercel**，不要把 `hexo deploy` 当常规发布流程。
-- `source/_posts/` 放普通博客文章；wiki 与 topic 不是随意命名出来的，它们依赖 front matter + `_data` 项目配置联动：
-  - `wiki: <slug>` 对应 `source/_data/wiki/<slug>.yml`
-  - `topic: <slug>` 对应 `source/_data/topic/<slug>.yml`
-- 用户新增或重命名 wiki/topic 页面后，通常还要同步更新对应 `_data` 文件里的 `tree`、`published`、`sort` 等项目配置；agent 只可在任务范围内调整配置清单，页面 Markdown 由用户手动维护。`published: true` 才会在 wiki/topic 索引页上架。
+- `source/_posts/` 放博客文章；Wiki 与 Topic 使用 2.0 原生目录推导归属：
+  - `source/wiki/<id>/` 对应 `source/_data/wiki/<id>.yml`，无需 `wiki:` 头字段。
+  - `source/_posts/topic/<id>/` 对应 `source/_data/topic/<id>.yml`，无需 `topic:` 头字段。
+- Wiki 使用 `navigation.tree`、`published`、`listing.order`；Topic 使用 `published` 和原生 `listing.sort`，不维护 `tree` 或项目 `sort`，总索引按最新成员日期排序。两者项目均直接使用 2.0 字段并独立发布，不使用中央上架清单。agent 只可在任务范围内调整配置清单，页面 Markdown 由用户手动维护。
 
 ## 写作与 Hexo 约束
 

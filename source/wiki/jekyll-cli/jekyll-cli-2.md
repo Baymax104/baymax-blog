@@ -4,7 +4,6 @@ categories: [开发相关]
 tags: [Jekyll, jekyll-compose]
 date: 2024-05-24 14:51
 updated: 2025-07-21 20:24
-wiki: jekyll-cli
 ---
 ## 问题背景
 

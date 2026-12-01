@@ -2,7 +2,7 @@
 
 ## Purpose
 
-以各 Wiki 和 Topic 项目数据文件中的 published 与 sort 字段统一管理索引上架及展示顺序，避免重复维护中央上架清单。
+以各 Wiki 和 Topic 项目文件中的 published 独立控制索引上架；Wiki 使用 listing.order，Topic 使用官方最新成员日期排序，避免维护中央清单。
 
 ## Requirements
 
@@ -32,17 +32,17 @@ The system SHALL use each wiki or topic project's own data file as the source of
 
 ### Requirement: Project publication order is local to project data
 
-The system SHALL order published wiki and topic projects by their per-project `sort` values in descending order.
+系统 SHALL 使用 Wiki 项目 listing.order 降序排列 Wiki，使用官方最新成员日期逻辑排列 Topic，不维护 Topic 项目 sort 或中央顺序清单。
 
 #### Scenario: Topic index preserves migrated order
 
-- **WHEN** multiple published topics declare `sort`
-- **THEN** the topic index MUST list them from highest `sort` to lowest `sort`
+- **WHEN** 多个已发布 Topic 存在可列出成员
+- **THEN** 项目按最新成员日期降序排列，日期相同时保留稳定顺序
 
 #### Scenario: Wiki index preserves migrated order
 
-- **WHEN** multiple published wikis declare `sort`
-- **THEN** the wiki index MUST list them from highest `sort` to lowest `sort`
+- **WHEN** 生成 Wiki 索引
+- **THEN** 仍按项目 listing.order 降序排列
 
 ### Requirement: Central publication list files are not required
 

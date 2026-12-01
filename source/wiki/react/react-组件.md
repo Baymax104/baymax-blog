@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-06 01:09
 updated: 2025-09-06 00:48
-wiki: react
 ---
 ## 函数式组件
 

@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-13 19:04
 updated: 2025-09-18 01:15
-wiki: react
 ---
 
 react 中的路由通过 [React Router](https://baimingxuan.github.io/react-router6-doc/start/overview) 来实现，直接安装 `react-router` 即可

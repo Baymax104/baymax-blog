@@ -5,7 +5,6 @@ tags: [前端, Vue3]
 date: 2024-05-19 10:32
 updated: 2025-07-06 15:41
 banner: /assets/banner/vue3.jpeg
-wiki: vue3
 ---
 ## props 传参
 

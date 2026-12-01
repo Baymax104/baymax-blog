@@ -1,32 +1,35 @@
 name: Kotlin
-title: Kotlin
+headline: Kotlin
 published: true
-sort: 900
+listing:
+  order: 900
 icon: /assets/logo/kotlin-logo.svg
 cover: /assets/logo/kotlin-logo.svg
-coverpage: true
-tags: 编程语言
-license: true
-share: true
-description: >
+hero:
+  enabled: true
+tags:
+  - 编程语言
+footer:
+  license: true
+  share: true
+description: |
   Kotlin 是一门现代并已成熟的编程语言，它简洁、安全、可与 Java 及其他语言互操作，并提供了多种方式在多个平台间复用代码，以实现高效编程。
-
-search:
-  filter: /wiki/kotlin/
-  placeholder: 在笔记中搜索...
-
-base_dir: /wiki/kotlin/
-tree:
-  "基础篇":
-    - kotlin-开始
-    - kotlin-基础语法
-    - kotlin-类与对象
-    - kotlin-函数
-  "高级篇":
-    - kotlin-泛型
-    - kotlin-高阶函数
-    - kotlin-集合
-    - kotlin-委托
-    - kotlin-反射
-    - kotlin-协程
-
+leftbar:
+  brand:
+    search: true
+route:
+  path: /wiki/kotlin/
+navigation:
+  tree:
+    基础篇:
+      - kotlin-开始
+      - kotlin-基础语法
+      - kotlin-类与对象
+      - kotlin-函数
+    高级篇:
+      - kotlin-泛型
+      - kotlin-高阶函数
+      - kotlin-集合
+      - kotlin-委托
+      - kotlin-反射
+      - kotlin-协程

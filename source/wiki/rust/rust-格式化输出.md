@@ -5,7 +5,6 @@ tags: [Rust]
 date: 2025-09-01 11:09
 updated: 2025-09-01 11:09
 banner: /assets/banner/rust.png
-wiki: rust
 ---
 ## 格式化输出宏
 

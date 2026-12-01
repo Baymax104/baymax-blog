@@ -5,7 +5,6 @@ tags: [Jekyll, CLI, Typer]
 date: 2024-05-24 16:31
 updated: 2025-07-21 20:25
 repo: baymax104/jekyll-cli
-wiki: jekyll-cli
 ---
 ## 项目背景
 

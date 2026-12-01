@@ -1,23 +1,27 @@
 name: Jekyll CLI
-title: Jekyll CLI
+headline: Jekyll CLI
 published: true
-sort: 500
+listing:
+  order: 500
 icon: /assets/logo/jekyll-logo.svg
 cover: /assets/logo/jekyll-logo.svg
-coverpage: true
-tags: 开源项目
-license: >
-  本项目基于[MIT许可证](https://opensource.org/license/MIT)开源，可自由使用、修改和分发。
-share: true
-description: >
+hero:
+  enabled: true
+tags:
+  - 开源项目
+footer:
+  license: |
+    本项目基于[MIT许可证](https://opensource.org/license/MIT)开源，可自由使用、修改和分发。
+  share: true
+description: |
   Jekyll CLI是一个用于管理Jekyll博客的命令行工具，支持创建、删除、发布博文。
-
-search:
-  filter: /wiki/jekyll-cli/
-  placeholder: 在项目中搜索...
-
-base_dir: /wiki/jekyll-cli/
-tree:
-  - jekyll-cli
-  - jekyll-cli-1
-  - jekyll-cli-2
+leftbar:
+  brand:
+    search: true
+route:
+  path: /wiki/jekyll-cli/
+navigation:
+  tree:
+    - jekyll-cli
+    - jekyll-cli-1
+    - jekyll-cli-2

@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-13 19:04
 updated: 2025-09-18 01:15
-wiki: react
 ---
 
 传入 `createBrowserRouter` 的对象称为路由对象，通过设置路由对象的属性来实现多种类型的路由

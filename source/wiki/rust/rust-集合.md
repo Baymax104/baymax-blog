@@ -5,7 +5,6 @@ tags: [Rust]
 date: 2024-11-07 01:31
 updated: 2025-07-07 01:46
 banner: /assets/banner/rust.png
-wiki: rust
 ---
 ## 开始
 

@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-13 19:04
 updated: 2025-09-18 00:51
-wiki: react
 ---
 
 react router 提供了 `<Link>`、`<NavLink>` 等组件进行声明式导航，以及 `useNavigate` 等 hook 函数进行程序式导航

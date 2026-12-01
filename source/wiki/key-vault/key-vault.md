@@ -5,7 +5,6 @@ tags: [Android, Jetpack Compose]
 date: 2024-05-24 16:31
 updated: 2025-08-18 16:36
 repo: baymax104/KeyVault
-wiki: key-vault
 ---
 KeyVault 是一款安全的密钥管理应用，帮助用户存储和管理各类敏感信息，如账号密码、授权令牌等，并支持标签分类、过期时间设置等功能。
 

@@ -5,7 +5,6 @@ tags: [Android, Jetpack Compose]
 date: 2025-08-18 16:30
 updated: 2025-08-18 16:40
 repo: baymax104/KeyVault
-wiki: key-vault
 ---
 KeyVault 应用采用 Compose Destinations 实现导航管理，将整个导航结构划分为一个根导航图和两个子导航图，各页面间通过指定的导航关系实现跳转。
 

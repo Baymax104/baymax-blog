@@ -5,7 +5,6 @@ tags: [Kotlin, Android]
 date: 2024-03-09 19:33
 updated: 2025-07-09 17:33
 banner: /assets/banner/kotlin.jpg
-wiki: kotlin
 ---
 ## 开始
 

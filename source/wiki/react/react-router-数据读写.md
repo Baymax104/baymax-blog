@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-13 19:04
 updated: 2025-09-18 00:59
-wiki: react
 ---
 
 react router 在 v6 版本中提供了一个基于路由的数据加载与写入机制，可以实现路由级别的数据操作，主要通过路由对象的 `loader` 和 `action` 字段实现

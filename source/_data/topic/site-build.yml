@@ -1,16 +1,12 @@
 name: 建站记录
-title: 博客施工记录
+headline: 博客施工记录
 published: true
-sort: 100
 description: 记录一下博客的施工过程
-order_by: -date
 icon: /assets/logo/site-build-logo.svg
-
-search:
-  filter: /topic/site-build/
-  placeholder: 在专栏中搜索...
-
-tree:
-  - site-build-1
-  - site-build-2
-  - site-build-3
+listing:
+  sort:
+    field: date
+    direction: desc
+leftbar:
+  brand:
+    search: true

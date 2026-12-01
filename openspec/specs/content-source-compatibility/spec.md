@@ -2,43 +2,47 @@
 
 ## Purpose
 
-保持本站已有文章、图片和项目配置的维护入口，使官方新版主题能够读取既有内容结构，并保留路由、项目上架与文章聚合语义，避免主题升级迫使用户批量修改内容或维护重复配置。
+Wiki 与 Topic 使用原生项目字段和标准目录推导归属，独立维护项目发布状态。Topic 使用全站 Post 路由与收录机制；保留仍在使用的页面表现适配及文章、图片维护边界。
 
 ## Requirements
 
-### Requirement: 只读适配旧内容输入
+### Requirement: 项目上架不改变成员可访问性
 
-系统 SHALL 在内存中转换本站旧内容字段，Doctor 与构建使用相同规则，不回写 Markdown 或图片。
+系统 SHALL 从项目自身 published 派生索引上架；Wiki 按 listing.order，Topic 按最新成员日期排序；不上架不删除文章路由或禁止搜索。
 
-#### Scenario: 保留 Topic 来源与地址
+#### Scenario: 未上架项目
 
-- **WHEN** source/topic 中的文章使用 topic 字段
-- **THEN** 作为 v2 Topic 成员渲染，保留详情标题和原 URL，参与既有博客聚合
+- **WHEN** 项目 published 为 false 或省略
+- **THEN** 不出现在项目索引，成员文章仍可访问并遵循独立可见性设置
+
+### Requirement: Wiki 项目直接使用原生配置
+
+系统 SHALL 直接读取 Wiki 项目的 Stellar 2.0 字段与本站 `published` 扩展，不依赖旧项目字段转换，保留仍在使用的页面表现字段只读适配。
+
+#### Scenario: 原生 Wiki 配置
+
+- **WHEN** 项目声明 `route.path`、`navigation.tree`、`hero.enabled`、`footer`、数组 `tags` 与 `listing.order`
+- **THEN** 生成原有目录、首页和路由，并通过项目独立发布状态控制展示墙
+
+### Requirement: 原生 Topic 与页面表现适配
+
+系统 SHALL 保留仍在使用的页面横幅、侧栏等只读适配；Wiki 与 Topic 项目直接使用 2.0 字段，Topic 文章使用标准 Post 目录自动归属，不再适配 source/topic 页面。
+
+#### Scenario: Topic 原生归属
+
+- **WHEN** 文章位于 `source/_posts/topic/<id>/` 且存在对应项目配置
+- **THEN** 自动归属对应 Topic，按全站 Post permalink 生成 URL，无需 topic 或 collection 头字段
 
 #### Scenario: 旧页面横幅与侧栏
 
 - **WHEN** 页面声明 banner、banner_info 或字符串侧栏
 - **THEN** 新版使用等价配置渲染，原文件字节不变
 
-### Requirement: 项目上架不改变成员可访问性
+### Requirement: Topic 使用原生 Post 收录
 
-系统 SHALL 从项目自身 published、sort 派生索引上架和降序排列，且不上架不会删除详情路由或自动禁止搜索。
+系统 SHALL 通过 Hexo 原生 Post 集合将 Topic 文章收录至博客及分类标签列表，成员由目录决定，系列列表按原生日期排序，不使用手工 tree。
 
-#### Scenario: 未上架项目
+#### Scenario: Topic 成员自动收录
 
-- **WHEN** 项目 published 为 false 或省略
-- **THEN** 不出现在项目索引，已有详情页仍可访问，搜索遵循原独立设置
-
-### Requirement: Topic 聚合保持原选择规则
-
-系统 SHALL 以项目 tree 选择加入首页、最近更新及分类标签的 Topic 文章，并保留分级分类、摘要和原始详情路径。
-
-#### Scenario: 未选入聚合的文章
-
-- **WHEN** Topic 文章不在对应项目 tree 中
-- **THEN** 不增加到博客聚合列表，但保留详情路由
-
-#### Scenario: 列表与详情标题
-
-- **WHEN** Topic 文章进入博客列表
-- **THEN** 列表显示专栏标题前缀，详情标题与 giscus 匹配标题不变
+- **WHEN** 用户在标准 Topic Post 目录新增文章
+- **THEN** 自动加入对应 Topic 与博客列表，无需维护成员清单

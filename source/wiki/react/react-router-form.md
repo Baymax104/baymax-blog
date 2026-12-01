@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-13 19:04
 updated: 2025-10-02 00:28
-wiki: react
 ---
 
 react router 在 v6 版本提供了一个基于 [form表单元素](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form) 的增强组件 Form，可以与 react router 的数据操作配合使用

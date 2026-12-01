@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-01 15:12
 updated: 2025-09-03 00:49
-wiki: react
 ---
 
 React 是由 Facebook 开发并维护的一个用于构建用户界面的 JavaScript 库。它以其组件化、声明式和高效的特点，成为了现代前端开发的主流技术之一

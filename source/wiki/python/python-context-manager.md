@@ -5,7 +5,6 @@ tags: [Python]
 date: 2025-08-29 13:28
 updated: 2025-08-29 18:01
 banner: /assets/banner/python.png
-wiki: python
 ---
 上下文管理器（Context Manager）是 Python 中管理资源的优雅方式，通过 `with` 语句自动处理资源的获取和释放
 

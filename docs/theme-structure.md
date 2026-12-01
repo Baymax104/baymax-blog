@@ -10,7 +10,7 @@
 | 布局、外观、搜索、评论、统计注入 | `themes/stellar/_config.yml` |
 | 菜单图标、侧栏组件 | 主题 `_data/icons.yml`、`_data/widgets.yml` |
 | Wiki、Topic 项目配置 | `source/_data/wiki/`、`source/_data/topic/` |
-| 用户手动维护的文章 | `source/_posts/`、`source/wiki/`、`source/topic/`、`source/about/` |
+| 用户手动维护的文章 | `source/_posts/`（含 `topic/<id>/`）、`source/wiki/`、`source/about/` |
 
 主题配置保留在子模块内。文章与图片只由用户维护，agent 不得编辑、移动或提交这些文件。
 
@@ -39,13 +39,13 @@
 
 | 功能 | 主要代码 |
 | --- | --- |
-| 旧 Front Matter 与项目字段的只读转换 | `scripts/lib/site-content-input.js` |
-| Topic page 接入新版内容模型 | `scripts/lib/content-membership.js`、`collection-pipeline/shared.js` |
-| Topic 博客聚合、分类层级与标签 | `scripts/lib/site-topic-posts.js` |
-| 聚合列表及最近更新的数据入口 | `scripts/helpers/site_blog.js` |
+| 旧页面表现字段的只读转换 | `scripts/lib/site-content-input.js` |
+| Wiki、Topic 的原生目录归属 | `scripts/lib/content-membership.js` |
+| Topic 博客收录、分类、标签与最近更新 | Hexo 原生 Post 集合 |
 | 列表标题的专栏前缀 | `scripts/helpers/post_view_model.js` |
-| published、sort 派生项目索引顺序 | `site-content-input.js`、`events/lib/doc_tree.js`、Topic adapter |
-| Topic tree 成员选择与顺序 | `site-topic-posts.js`、Topic adapter、`models/topic.js` |
+| Wiki published、listing.order 派生项目索引顺序 | 内容 Schema、`events/lib/doc_tree.js` |
+| Topic 独立 published 与官方日期排序 | Topic adapter、`generators/topic.js` |
+| Topic 系列成员与日期排序 | `models/topic.js` |
 | Topic 同时进入博客与集合搜索域 | `scripts/lib/search-domain.js` |
 
 `published` 只决定项目索引上架，不删除成员详情或禁止搜索。上架清单从各项目文件派生，无需维护第二份清单。Topic 列表标题带专栏前缀，详情标题与评论匹配标题保持原值。

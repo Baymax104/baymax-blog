@@ -5,7 +5,6 @@ tags: [Python]
 date: 2025-08-28 14:07
 updated: 2025-08-29 13:41
 banner: /assets/banner/python.png
-wiki: python
 ---
 ## 异常处理
 

@@ -5,7 +5,6 @@ tags: [Python]
 date: 2025-08-29 13:22
 updated: 2025-08-29 17:27
 banner: /assets/banner/python.png
-wiki: python
 ---
 ## 打开文件
 

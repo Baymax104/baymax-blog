@@ -1,28 +1,31 @@
 name: Android
-title: Android
+headline: Android
 published: true
-sort: 700
+listing:
+  order: 700
 icon: /assets/logo/android-logo.svg
 cover: /assets/logo/android-logo.svg
-coverpage: true
-tags: 技术栈
-license: true
-share: true
-description: >
+hero:
+  enabled: true
+tags:
+  - 技术栈
+footer:
+  license: true
+  share: true
+description: |
   Android 是由 Google 主导开发的开源移动操作系统，基于 Linux 内核，广泛应用于智能手机、平板电脑及智能设备。
-
-search:
-  filter: /wiki/android/
-  placeholder: 在笔记中搜索...
-
-base_dir: /wiki/android/
-tree:
-  - android-start
-  - android-ui
-  - android-activity
-  - android-broadcast
-  - android-storage
-  - android-service
-  - android-network
-  - jetpack-compose
-
+leftbar:
+  brand:
+    search: true
+route:
+  path: /wiki/android/
+navigation:
+  tree:
+    - android-start
+    - android-ui
+    - android-activity
+    - android-broadcast
+    - android-storage
+    - android-service
+    - android-network
+    - jetpack-compose

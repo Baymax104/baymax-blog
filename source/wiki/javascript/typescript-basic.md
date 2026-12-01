@@ -5,7 +5,6 @@ tags: [TypeScript, 前端]
 date: 2024-04-14 23:18
 updated: 2025-07-07 00:35
 banner: /assets/banner/typescript.png
-wiki: javascript
 ---
 ## 开始
 

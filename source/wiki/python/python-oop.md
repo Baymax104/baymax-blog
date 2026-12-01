@@ -5,7 +5,6 @@ tags: [Python]
 date: 2025-08-28 13:43
 updated: 2025-08-29 17:30
 banner: /assets/banner/python.png
-wiki: python
 ---
 ## 面向对象
 

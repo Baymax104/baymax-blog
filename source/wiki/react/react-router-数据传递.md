@@ -4,7 +4,6 @@ categories: [前端, React]
 tags: [前端, React]
 date: 2025-09-13 19:04
 updated: 2025-09-18 00:55
-wiki: react
 ---
 
 react router 中主要通过三种方式实现路由间的数据传递

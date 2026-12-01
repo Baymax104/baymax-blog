@@ -5,7 +5,6 @@ tags: [Python]
 date: 2025-08-28 12:32
 updated: 2025-08-29 13:40
 banner: /assets/banner/python.png
-wiki: python
 ---
 Python 中的基本集合类型有列表 list、元组 tuple、字典 dict、集合 set
 
