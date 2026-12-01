@@ -189,7 +189,7 @@ CSS 中所有 HTML 元素均可视为“盒子”，包含内容区、边框、�
     
 - 外边距（margin）：元素与其他元素之间的空间
 
-![](css-1767694727180.png)
+![](https://cos.baymaxam.top/blog/css/css-1767694727180.png)
 
 ### 宽度与高度
 

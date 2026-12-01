@@ -1,9 +1,9 @@
 ---
-title: FastAPI入门
+title: FastAPI快速入门
 categories: [技术相关]
 tags: [Python, FastAPI]
 date: 2025-07-05 21:44
-updated: 2025-11-11 18:26
+updated: 2026-12-01 19:48
 ---
 ## 开始
 
@@ -20,7 +20,7 @@ Python 通过 `asyncio` 模块实现异步代码，底层只存在一个线程�
 
 asyncio 模块在单线程上启动一个事件循环（event loop），时刻监听新进入循环的事件，加以处理，并不断重复这个过程，直到异步任务结束
 
-![](fastapi-1751723241974.jpg)
+![](https://cos.baymaxam.top/blog/fastapi/fastapi-1751723241974.jpg)
 
 ### asyncio 模块
 

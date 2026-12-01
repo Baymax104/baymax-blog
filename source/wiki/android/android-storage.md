@@ -244,13 +244,13 @@ try {
 
 Android 应用通过 ContentProvider 来实现应用间共享数据
 
-![](android-storage-1751743373028.png)
+![](https://cos.baymaxam.top/blog/android-storage/android-storage-1751743373028.png)
 
 ### URI
 
 URI 为统一资源标识符，主要由 scheme、authority 和 path 组成，使用 ContentProvider 时，authority 通常为 `packagename.provider`
 
-![](android-storage-1751743379932.png)
+![](https://cos.baymaxam.top/blog/android-storage/android-storage-1751743379932.png)
 
 Android 常用的 scheme
 

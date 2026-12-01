@@ -1,5 +1,5 @@
 ---
-title: Selenium自动化入门
+title: Selenium库简单用法
 categories: [技术相关]
 tags: [Python, 爬虫, Selenium]
 date: 2024-09-11 18:53

@@ -22,7 +22,7 @@ MoE 层相当于将原先 FFN 层中的权重矩阵拆分为多个小权重矩�
 
 > 路由输出的匹配程度是一个稀疏值，只有 topk 个非零值（topk 外的专家匹配程度为 0），正是这一点保证了计算开销的减小
 
-![](deepseek-moe-1763634987680.png)
+![](https://cos.baymaxam.top/blog/deepseek-moe/deepseek-moe-1763634987680.png)
 
 ## 创新点
 
@@ -32,7 +32,7 @@ MoE 层相当于将原先 FFN 层中的权重矩阵拆分为多个小权重矩�
     
 2. 引入独立的共享专家多个专家之间可能存在相同的知识，会造成专家知识的冗余，因此在 $mN$ 个专家中取 $K_s$ 个独立的专家用于捕获共享的知识，共享知识与所有 token 进行计算，路由时有 $mK-K_s$ 个专家参与分配
 
-![](deepseek-moe-1763634973649.png)
+![](https://cos.baymaxam.top/blog/deepseek-moe/deepseek-moe-1763634973649.png)
 
 DeepSeekMoE 架构的完整形式化表示如下，其中 $u^l_t$ 为 MoE 层输入（Self-Attention 层输出），$h^l_t$ 为 MoE 层输出
 

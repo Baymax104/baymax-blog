@@ -4,7 +4,6 @@ categories: [技术相关]
 tags: [Redis, 数据库, Database]
 date: 2024-10-07 22:40
 updated: 2025-11-11 18:25
-banner: /assets/banner/redis.png
 ---
 ## 开始
 

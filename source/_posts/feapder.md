@@ -1,9 +1,9 @@
 ---
-title: feapder爬虫框架入门
+title: feapder爬虫简单用法
 categories: [技术相关]
 tags: [feapder, Python, 爬虫]
 date: 2024-08-31 14:33
-updated: 2025-07-06 15:38
+updated: 2026-12-01 19:48
 ---
 ## 开始
 

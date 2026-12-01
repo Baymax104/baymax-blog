@@ -1,9 +1,9 @@
 ---
-title: requests库入门
+title: requests库简单用法
 categories: [技术相关]
 tags: [requests, Python, 爬虫]
 date: 2024-05-29 22:53
-updated: 2025-07-07 01:55
+updated: 2026-12-01 19:49
 ---
 ## 开始
 
