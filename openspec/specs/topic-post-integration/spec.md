@@ -1,8 +1,10 @@
 # topic-post-integration Specification
 
 ## Purpose
-TBD - created by archiving change extend-topic-post-taxonomies. Update Purpose after archive.
+让 Topic 文章参与首页、最近更新、分类和标签列表，提供与普通文章一致的摘要和分类层级，同时保留 Topic 详情地址、原始标题与既有内容行为。
+
 ## Requirements
+
 ### Requirement: Topic articles appear in recent post lists
 
 The system SHALL treat published topic articles as ordinary post entries when rendering recent post lists, while preserving their source location and topic detail URL.
@@ -38,7 +40,7 @@ The system SHALL render topic articles in ordinary post lists as post-like entri
 
 ### Requirement: Topic articles participate in categories
 
-The system SHALL include topic articles in category indexes and category detail pages based on their `categories` front matter.
+The system SHALL include topic articles in category indexes and category detail pages based on their `categories` front matter, while preserving Hexo-compatible category hierarchy metadata.
 
 #### Scenario: Category index counts topic articles
 
@@ -49,6 +51,16 @@ The system SHALL include topic articles in category indexes and category detail 
 
 - **WHEN** a user opens a category detail page matching a category declared by a topic article
 - **THEN** the page MUST list that topic article together with ordinary posts for the same category
+
+#### Scenario: Topic child category renders as child entry
+
+- **WHEN** a topic article declares hierarchical categories such as `[一级分类, 二级分类]`
+- **THEN** the `/categories/` index MUST render the second-level category with child category metadata rather than as a top-level category
+
+#### Scenario: Topic-only child category links remain hierarchical
+
+- **WHEN** a child category is created only by topic articles
+- **THEN** its category index link MUST keep the hierarchical category path for the declared category chain
 
 ### Requirement: Topic articles participate in tags
 
@@ -78,3 +90,21 @@ The system SHALL preserve existing ordinary post, wiki, notebook, and topic deta
 - **WHEN** wiki or notebook pages render their own lists or sidebars
 - **THEN** topic article injection MUST NOT change their existing page collections or navigation behavior
 
+### Requirement: Topic article post cards render excerpts
+
+The system SHALL provide rendered excerpt source data for topic articles when they appear as ordinary post entries on discovery surfaces.
+
+#### Scenario: Home post card auto-generates topic excerpt
+
+- **WHEN** a published topic article has rendered content and no explicit `excerpt` or `description`
+- **THEN** its home page post card MUST render an auto-generated excerpt using the same theme rule as ordinary posts
+
+#### Scenario: Explicit topic excerpt metadata remains preferred
+
+- **WHEN** a topic article provides `excerpt` or `description`
+- **THEN** its post card MUST prefer that explicit metadata before falling back to rendered content
+
+#### Scenario: Sidebar recent uses the hydrated topic post collection
+
+- **WHEN** the sidebar recent widget combines ordinary posts and topic virtual posts
+- **THEN** the topic virtual post entries MUST be the same hydrated entries used by post list generation
