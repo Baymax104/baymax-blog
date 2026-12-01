@@ -5,7 +5,7 @@ updated: 2025-07-28 00:43
 menu_id: about
 robots: index, nofollow
 leftbar: recent
-rightbar: welcome, info-card, memos
+rightbar: welcome, info-card
 banner: /assets/banner/author_banner.png
 banner_info:
   avatar: /assets/logo/avatar.svg
