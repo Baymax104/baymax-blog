@@ -1,0 +1,28 @@
+name: Golang
+headline: Golang
+published: false
+listing:
+  order: 200
+icon: /assets/logo/golang-logo.svg
+cover: /assets/logo/golang-logo.svg
+hero:
+  enabled: true
+tags:
+  - 编程语言
+footer:
+  license: true
+  share: true
+description: |
+  Go 语言被设计成一门应用于搭载 Web 服务器，存储集群或类似用途的巨型中央服务器的系统编程语言。
+leftbar:
+  brand:
+    search: true
+route:
+  path: /wiki/golang/
+navigation:
+  tree:
+    - intro
+    - array
+    - function
+    - utils
+
