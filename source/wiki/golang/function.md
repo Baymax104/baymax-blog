@@ -3,7 +3,7 @@ title: 函数
 categories: [Go, Golang]
 tags: [Go, Golang]
 date: 2026-01-16 02:34
-updated: 2026-12-03 21:42
+updated: 2026-12-05 02:02
 ---
 ## 开始
 
@@ -43,7 +43,7 @@ func test(a string) string {
 var testFunction func (string) string = test
 ```
 
-> go 函数不支持函数重载，不支持泛型
+> go 函数不支持**函数重载**，不支持泛型
 
 ## 参数传递
 
