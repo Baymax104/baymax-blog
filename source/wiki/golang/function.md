@@ -3,7 +3,7 @@ title: 函数
 categories: [Go, Golang]
 tags: [Go, Golang]
 date: 2026-01-16 02:34
-updated: 2026-12-05 02:02
+updated: 2026-12-05 23:07
 ---
 ## 开始
 
@@ -141,7 +141,7 @@ func main() {
 }
 ```
 
-当 defer 语句中包含嵌套函数调用时，为了得到外层函数调用使用的参数，内部函数会被执行
+defer 语句中的参数表达式会被立即计算
 
 ```go
 func function(index int, value int) int {
@@ -155,7 +155,24 @@ func main() {
 }
 ```
 
-function1 被压栈时，为了得到传入的参数，function3 被执行，打印 3，function1 压栈，function2 被压栈时，为了得到传入的促使，function4 被执行，打印 4，function2 压栈，最后按栈弹出顺序依次执行 function2、function1，分别打印 2 和 1
+在上述示例中，压栈时会立即计算参数值，function1 被压栈时，function3 被执行，打印 3，function1 压栈，function2 被压栈时，function4 被执行，打印 4，function2 压栈。最后按栈弹出顺序依次执行 function2、function1，分别打印 2 和 1
+
+defer 匿名函数中引用的外层变量，会到匿名函数执行时才求值
+
+```go
+func run() {
+    x := 10
+
+    defer fmt.Println("参数", x)  // 压栈时立即计算参数值，x = 10
+
+    defer func() {
+        fmt.Println("匿名函数", x)  // 当匿名函数执行时才计算x值，x = 20
+    }()
+
+    x = 20
+    fmt.Println("正常执行", x)
+}
+```
 
 ## 内置函数
 
