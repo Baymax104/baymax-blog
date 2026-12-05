@@ -8,11 +8,11 @@ Wiki 与 Topic 使用原生项目字段和标准目录推导归属，独立维�
 
 ### Requirement: 项目上架不改变成员可访问性
 
-系统 SHALL 从项目自身 published 派生索引上架；Wiki 按 listing.order，Topic 按最新成员日期排序；不上架不删除文章路由或禁止搜索。
+系统 SHALL 按项目发布配置规范控制项目索引上架与排序；项目不上架不删除成员文章路由或禁止搜索，成员仍遵循自身可见性设置。
 
 #### Scenario: 未上架项目
 
-- **WHEN** 项目 published 为 false 或省略
+- **WHEN** 项目 `published` 为 `false` 或省略
 - **THEN** 不出现在项目索引，成员文章仍可访问并遵循独立可见性设置
 
 ### Requirement: Wiki 项目直接使用原生配置
@@ -40,7 +40,7 @@ Wiki 与 Topic 使用原生项目字段和标准目录推导归属，独立维�
 
 ### Requirement: Topic 使用原生 Post 收录
 
-系统 SHALL 通过 Hexo 原生 Post 集合将 Topic 文章收录至博客及分类标签列表，成员由目录决定，系列列表按原生日期排序，不使用手工 tree。
+系统 SHALL 通过 Hexo 原生 Post 集合将 Topic 文章收录至博客及分类标签列表，成员由目录决定；系列列表使用原生 `listing.sort`，默认按 `date` 降序排列，不使用手工 `tree`。
 
 #### Scenario: Topic 成员自动收录
 

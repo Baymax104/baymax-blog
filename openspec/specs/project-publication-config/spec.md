@@ -2,53 +2,53 @@
 
 ## Purpose
 
-以各 Wiki 和 Topic 项目文件中的 published 独立控制索引上架；Wiki 使用 listing.order，Topic 使用官方最新成员日期排序，避免维护中央清单。
+以各 Wiki 和 Topic 项目文件中的 `published` 独立控制索引上架；Wiki 使用 `listing.order`，Topic 按默认日期降序系列的首篇成员日期排列，无需维护中央清单。
 
 ## Requirements
 
 ### Requirement: Project publication is configured per project
 
-The system SHALL use each wiki or topic project's own data file as the source of truth for whether that project is listed on public index pages.
+系统 SHALL 以各 Wiki 或 Topic 项目自身的数据文件作为项目是否出现在公开索引中的唯一配置来源。
 
-#### Scenario: Published topic appears on topic index
+#### Scenario: 已发布 Topic 显示在索引中
 
-- **WHEN** a topic data file under `source/_data/topic/` declares `published: true`
-- **THEN** the topic index MUST include that topic if it has matching topic pages
+- **WHEN** `source/_data/topic/` 下的项目声明 `published: true`，且有可列出的成员文章
+- **THEN** Topic 索引 MUST 包含该项目
 
-#### Scenario: Unpublished topic is omitted from topic index
+#### Scenario: 未发布 Topic 不显示在索引中
 
-- **WHEN** a topic data file omits `published` or declares `published: false`
-- **THEN** the topic index MUST NOT include that topic
+- **WHEN** Topic 项目省略 `published` 或声明 `published: false`
+- **THEN** Topic 索引 MUST NOT 包含该项目
 
-#### Scenario: Published wiki appears on wiki index
+#### Scenario: 已发布 Wiki 显示在索引中
 
-- **WHEN** a wiki data file under `source/_data/wiki/` declares `published: true`
-- **THEN** the wiki index MUST include that wiki if it has matching wiki pages
+- **WHEN** `source/_data/wiki/` 下的项目声明 `published: true`，且有对应 Wiki 页面
+- **THEN** Wiki 索引 MUST 包含该项目
 
-#### Scenario: Unpublished wiki is omitted from wiki index and filters
+#### Scenario: 未发布 Wiki 不显示在索引及筛选中
 
-- **WHEN** a wiki data file omits `published` or declares `published: false`
-- **THEN** the wiki index and wiki tag filters MUST NOT include that wiki
+- **WHEN** Wiki 项目省略 `published` 或声明 `published: false`
+- **THEN** Wiki 索引与 Wiki 标签筛选 MUST NOT 包含该项目
 
 ### Requirement: Project publication order is local to project data
 
-系统 SHALL 使用 Wiki 项目 listing.order 降序排列 Wiki，使用官方最新成员日期逻辑排列 Topic，不维护 Topic 项目 sort 或中央顺序清单。
+系统 SHALL 使用 Wiki 项目 `listing.order` 降序排列 Wiki，以 Topic 原生系列首篇成员的日期降序排列 Topic；本站系列默认按 `date` 降序排列，因此索引按最新成员日期排序。不维护旧的 Topic 顶层 `sort` 或中央顺序清单。
 
-#### Scenario: Topic index preserves migrated order
+#### Scenario: Topic 索引按成员日期稳定排序
 
-- **WHEN** 多个已发布 Topic 存在可列出成员
+- **WHEN** 多个已发布 Topic 存在可列出成员，且系列使用默认的 `date` 降序排列
 - **THEN** 项目按最新成员日期降序排列，日期相同时保留稳定顺序
 
-#### Scenario: Wiki index preserves migrated order
+#### Scenario: Wiki 索引按项目顺序排序
 
 - **WHEN** 生成 Wiki 索引
-- **THEN** 仍按项目 listing.order 降序排列
+- **THEN** 按项目 `listing.order` 降序排列
 
 ### Requirement: Central publication list files are not required
 
-The system SHALL render wiki and topic index pages without reading `source/_data/wikis.yml` or `source/_data/topics.yml`.
+系统 SHALL 从各项目文件生成 Wiki 和 Topic 索引，不读取 `source/_data/wikis.yml` 或 `source/_data/topics.yml` 中央清单。
 
-#### Scenario: Central list files are absent
+#### Scenario: 无中央清单仍可生成索引
 
-- **WHEN** `source/_data/wikis.yml` and `source/_data/topics.yml` do not exist
-- **THEN** the build MUST still render wiki and topic indexes from per-project data files
+- **WHEN** `source/_data/wikis.yml` 和 `source/_data/topics.yml` 不存在
+- **THEN** 构建 MUST 仍可根据各项目数据文件生成 Wiki 和 Topic 索引
