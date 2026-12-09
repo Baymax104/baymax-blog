@@ -25,4 +25,7 @@ navigation:
     - array
     - function
     - utils
+    - struct
+    - error
+    - goroutine
 
