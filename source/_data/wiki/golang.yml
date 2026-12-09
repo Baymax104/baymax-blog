@@ -1,6 +1,6 @@
 name: Golang
 headline: Golang
-published: false
+published: true
 listing:
   order: 200
 icon: /assets/logo/golang-logo.svg
