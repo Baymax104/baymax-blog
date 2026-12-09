@@ -3,7 +3,7 @@ title: 异常处理
 categories: [Go, Golang]
 tags: [Go, Golang]
 date: 2026-12-05 02:57
-updated: 2026-12-05 23:46
+updated: 2026-12-08 23:51
 ---
 ## 开始
 
@@ -111,7 +111,7 @@ panic 会中断当前执行，不断向上执行 defer，若 defer 中不恢复�
 
 panic 可以用 `panic` 函数主动触发，也可能在运行时触发
 
-使用 `recover` 函数可以捕获当前 goroutine 中的 panic，使程序恢复执行
+`panic` 函数可传入一个 any 类型的参数，使用 `recover` 函数可以捕获当前 goroutine 中的 panic，使程序恢复执行，其返回值就是传入 `panic` 函数的参数，类型是 any
 
 ```go
 func safeWork() {
@@ -119,7 +119,7 @@ func safeWork() {
     defer func() {
         if r := recover(); r != nil {
             // 恢复执行结束会结束当前函数，不会从panic处继续执行
-            fmt.Println("捕获 panic：", r)
+            fmt.Println("捕获 panic:", r)
         }
     }()
 
@@ -136,7 +136,7 @@ func main() {
 // 输出
 /**
 开始工作
-捕获 panic： 任务失败
+捕获 panic: 任务失败
 main 继续执行
 **/
 ```
@@ -166,6 +166,7 @@ func runSafely(fn func()) (err error) {
     defer func() {
         if value := recover(); value != nil {
             if cause, ok := value.(error); ok {
+                // 注意，return只能返回当前匿名函数，不能返回外层任务函数
                 err = fmt.Errorf("任务发生 panic：%w", cause)
             } else {
                 err = fmt.Errorf("任务发生 panic：%v", value)
